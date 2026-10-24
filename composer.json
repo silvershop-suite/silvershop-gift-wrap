@@ -1,0 +1,78 @@
+{
+    "name": "silvershop-suite/gift-wrap",
+    "description": "Gift options for SilverShop: an opt-in \"this is a gift\" block at checkout with a gift message (and optional From / To), plus CMS-managed paid gift-wrap options (name, price, preview image) charged as an untaxed order modifier. Order-level in v1; a gift receipt on the packing slip and per-item options are later slices.",
+    "type": "silverstripe-vendormodule",
+    "license": "BSD-3-Clause",
+    "keywords": [
+        "silverstripe",
+        "silvershop",
+        "ecommerce",
+        "shop",
+        "gift",
+        "gift-wrap",
+        "gift-message",
+        "checkout"
+    ],
+    "authors": [
+        {
+            "name": "Remy Vaartjes",
+            "email": "remy@xd.nl",
+            "role": "Lead developer"
+        },
+        {
+            "name": "SilverShop-Suite Contributors"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "silverstripe/framework": "^6.0",
+        "silverstripe/cms": "^6.0",
+        "silvershop/core": "^6.2"
+    },
+    "require-dev": {
+        "cambis/silverstan": "^2.1",
+        "silverstripe/recipe-testing": "^4",
+        "silverstripe/sqlite3": "^4",
+        "squizlabs/php_codesniffer": "^3.0"
+    },
+    "suggest": {
+        "silvershop-suite/shipping-labels": "Gift receipt on the price-free packing slip (gift-receipt slice).",
+        "silvershop-suite/vat-compliance": "Adds a configurable gift-wrap tax class and folds the wrap fee into the per-rate VAT breakdown.",
+        "silvershop-suite/invoicing": "Shows the wrap-fee line on the invoice and can annotate the order as a gift.",
+        "silvershop-suite/order-admin": "Surfaces a gift badge and the gift details in the modern order screen.",
+        "silvershop-suite/storefront": "Ships the styled gift block / templates (this module ships a functional fallback include only).",
+        "silvershop/stock": "Model gift wrap as stock-tracked inventory instead of a flat fee (later slice)."
+    },
+    "prefer-stable": true,
+    "minimum-stability": "dev",
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "SilverShop\\GiftWrap\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "SilverShop\\GiftWrap\\Tests\\": "tests/php/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "composer/installers": true,
+            "silverstripe/recipe-plugin": true,
+            "silverstripe/vendor-plugin": true,
+            "php-http/discovery": false
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/phpunit",
+        "test:coverage": "vendor/bin/phpunit --coverage-html coverage --coverage-text",
+        "stan": "vendor/bin/phpstan analyse --configuration=phpstan.neon --memory-limit=-1",
+        "lint": "vendor/bin/phpcs",
+        "lint:fix": "vendor/bin/phpcbf"
+    }
+}

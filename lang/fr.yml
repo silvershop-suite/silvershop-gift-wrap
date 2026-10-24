@@ -1,0 +1,35 @@
+fr:
+  SilverShop\GiftWrap\Extension\GiftOrderExtension:
+    GiftHeader: "Cadeau"
+    IsGift: "C'est un cadeau"
+    GiftMessage: "Message cadeau"
+    GiftFrom: "De la part de"
+    GiftTo: "Pour"
+    GiftWrap: "Emballage cadeau"
+    None: "Aucun"
+    "Yes": "Oui"
+    "No": "Non"
+  SilverShop\GiftWrap\Model\GiftWrapOption:
+    SINGULARNAME: "Option d'emballage cadeau"
+    PLURALNAME: "Options d'emballage cadeau"
+    db_Title: "Nom"
+    db_Price: "Prix"
+    db_Description: "Description"
+    db_Active: "Actif"
+    Image: "Image d'aperçu"
+    PriceDesc: "Facturé comme frais d'emballage cadeau sur la commande. TVA comprise par défaut."
+    DescriptionDesc: "Courte ligne facultative affichée à côté de l'option lors du paiement."
+  SilverShop\GiftWrap\Model\Modifiers\GiftWrapModifier:
+    TableTitle: "Emballage cadeau"
+  SilverShop\GiftWrap\Checkout\GiftOptionsCheckoutComponent:
+    IsGift: "C'est un cadeau"
+    GiftMessage: "Message cadeau"
+    GiftMessageDesc: "Imprimé sur la carte cadeau. Facultatif."
+    GiftFrom: "De la part de"
+    GiftTo: "Pour"
+    GiftWrap: "Emballage cadeau"
+    NoWrap: "Pas d'emballage cadeau"
+    MessageTooLong: "Veuillez limiter le message cadeau à {max} caractères ou moins."
+    MessageRequired: "Veuillez saisir un message cadeau."
+  SilverShop\GiftWrap\Admin\GiftWrapAdmin:
+    MENUTITLE: "Emballage cadeau"

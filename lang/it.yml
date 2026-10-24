@@ -1,0 +1,35 @@
+it:
+  SilverShop\GiftWrap\Extension\GiftOrderExtension:
+    GiftHeader: "Regalo"
+    IsGift: "Questo è un regalo"
+    GiftMessage: "Messaggio regalo"
+    GiftFrom: "Da"
+    GiftTo: "Per"
+    GiftWrap: "Confezione regalo"
+    None: "Nessuna"
+    "Yes": "Sì"
+    "No": "No"
+  SilverShop\GiftWrap\Model\GiftWrapOption:
+    SINGULARNAME: "Opzione di confezione regalo"
+    PLURALNAME: "Opzioni di confezione regalo"
+    db_Title: "Nome"
+    db_Price: "Prezzo"
+    db_Description: "Descrizione"
+    db_Active: "Attivo"
+    Image: "Immagine di anteprima"
+    PriceDesc: "Addebitato come costo di confezione regalo sull'ordine. IVA inclusa per impostazione predefinita."
+    DescriptionDesc: "Riga breve facoltativa mostrata accanto all'opzione al checkout."
+  SilverShop\GiftWrap\Model\Modifiers\GiftWrapModifier:
+    TableTitle: "Confezione regalo"
+  SilverShop\GiftWrap\Checkout\GiftOptionsCheckoutComponent:
+    IsGift: "Questo è un regalo"
+    GiftMessage: "Messaggio regalo"
+    GiftMessageDesc: "Stampato sul biglietto regalo. Facoltativo."
+    GiftFrom: "Da"
+    GiftTo: "Per"
+    GiftWrap: "Confezione regalo"
+    NoWrap: "Nessuna confezione regalo"
+    MessageTooLong: "Si prega di limitare il messaggio regalo a {max} caratteri o meno."
+    MessageRequired: "Si prega di inserire un messaggio regalo."
+  SilverShop\GiftWrap\Admin\GiftWrapAdmin:
+    MENUTITLE: "Confezione regalo"

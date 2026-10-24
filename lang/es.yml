@@ -1,0 +1,35 @@
+es:
+  SilverShop\GiftWrap\Extension\GiftOrderExtension:
+    GiftHeader: "Regalo"
+    IsGift: "Esto es un regalo"
+    GiftMessage: "Mensaje de regalo"
+    GiftFrom: "De"
+    GiftTo: "Para"
+    GiftWrap: "Envoltorio de regalo"
+    None: "Ninguno"
+    "Yes": "Sí"
+    "No": "No"
+  SilverShop\GiftWrap\Model\GiftWrapOption:
+    SINGULARNAME: "Opción de envoltorio de regalo"
+    PLURALNAME: "Opciones de envoltorio de regalo"
+    db_Title: "Nombre"
+    db_Price: "Precio"
+    db_Description: "Descripción"
+    db_Active: "Activo"
+    Image: "Imagen de vista previa"
+    PriceDesc: "Se cobra como gasto de envoltorio de regalo en el pedido. IVA incluido por defecto."
+    DescriptionDesc: "Línea breve opcional que se muestra junto a la opción al finalizar la compra."
+  SilverShop\GiftWrap\Model\Modifiers\GiftWrapModifier:
+    TableTitle: "Envoltorio de regalo"
+  SilverShop\GiftWrap\Checkout\GiftOptionsCheckoutComponent:
+    IsGift: "Esto es un regalo"
+    GiftMessage: "Mensaje de regalo"
+    GiftMessageDesc: "Se imprime en la nota de regalo. Opcional."
+    GiftFrom: "De"
+    GiftTo: "Para"
+    GiftWrap: "Envoltorio de regalo"
+    NoWrap: "Sin envoltorio de regalo"
+    MessageTooLong: "Por favor, limite el mensaje de regalo a {max} caracteres o menos."
+    MessageRequired: "Por favor, introduzca un mensaje de regalo."
+  SilverShop\GiftWrap\Admin\GiftWrapAdmin:
+    MENUTITLE: "Envoltorio de regalo"

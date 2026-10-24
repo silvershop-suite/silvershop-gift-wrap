@@ -1,0 +1,35 @@
+en:
+  SilverShop\GiftWrap\Extension\GiftOrderExtension:
+    GiftHeader: "Gift"
+    IsGift: "This is a gift"
+    GiftMessage: "Gift message"
+    GiftFrom: "From"
+    GiftTo: "To"
+    GiftWrap: "Gift wrapping"
+    None: "None"
+    "Yes": "Yes"
+    "No": "No"
+  SilverShop\GiftWrap\Model\GiftWrapOption:
+    SINGULARNAME: "Gift wrap option"
+    PLURALNAME: "Gift wrap options"
+    db_Title: "Name"
+    db_Price: "Price"
+    db_Description: "Description"
+    db_Active: "Active"
+    Image: "Preview image"
+    PriceDesc: "Charged as a gift-wrap fee on the order. Treated as VAT-inclusive by default."
+    DescriptionDesc: "Optional short line shown next to the option at checkout."
+  SilverShop\GiftWrap\Model\Modifiers\GiftWrapModifier:
+    TableTitle: "Gift wrapping"
+  SilverShop\GiftWrap\Checkout\GiftOptionsCheckoutComponent:
+    IsGift: "This is a gift"
+    GiftMessage: "Gift message"
+    GiftMessageDesc: "Printed on the gift note. Optional."
+    GiftFrom: "From"
+    GiftTo: "To"
+    GiftWrap: "Gift wrapping"
+    NoWrap: "No gift wrapping"
+    MessageTooLong: "Please keep the gift message to {max} characters or fewer."
+    MessageRequired: "Please enter a gift message."
+  SilverShop\GiftWrap\Admin\GiftWrapAdmin:
+    MENUTITLE: "Gift wrapping"

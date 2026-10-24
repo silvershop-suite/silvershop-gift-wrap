@@ -1,0 +1,33 @@
+---
+Name: silvershop-gift-wrap
+After:
+  - '#silvershop'
+---
+SilverShop\Model\Order:
+  extensions:
+    - SilverShop\GiftWrap\Extension\GiftOrderExtension
+  # The paid gift-wrap fee. A chargeable modifier that returns 0 (and hides its own line) unless the order is a
+  # gift with an active paid wrap option chosen. Keep it with shipping, BEFORE any Tax modifier, so the pipeline
+  # reads SubTotal -> Shipping -> Gift wrap -> Tax -> Discounts -> Total. The fee is untaxed by default, exactly
+  # like shipping: core's FlatTax taxes item lines only (a chargeable modifier's taxability is jurisdiction-
+  # specific). A shop that registers its own Tax modifier should keep gift-wrap ahead of it in Order.modifiers.
+  modifiers:
+    - SilverShop\GiftWrap\Model\Modifiers\GiftWrapModifier
+
+---
+Name: silvershop-gift-wrap-checkout
+After:
+  - '#shopcheckout'
+---
+# Core's SinglePageCheckoutComponentConfig hard-codes its component list with no add-component hook. Rather than
+# swap the class (an Injector `class:` override doesn't compose -- only one module can win, e.g. vat-compliance
+# also overrides it), append our component with an Injector `calls:` entry. Injector merges the service definition
+# across config, so this coexists with another module's `class:` override or `calls:` -- the config is created,
+# then addComponent() runs on it. The namespaced-proxy quirk means the insert-before-Notes match fails and the
+# block lands toward the end of the form, which is fine for a gift block. The component renders nothing until the
+# shop defines gift-wrap options / enables the block, so this is a safe no-op otherwise.
+# (A future upstream `updateComponents` extend hook in the core config would allow precise placement.)
+SilverStripe\Core\Injector\Injector:
+  SilverShop\Checkout\SinglePageCheckoutComponentConfig:
+    calls:
+      - [ addComponent, [ '%$SilverShop\GiftWrap\Checkout\GiftOptionsCheckoutComponent', 'SilverShop\Checkout\Component\Notes' ] ]

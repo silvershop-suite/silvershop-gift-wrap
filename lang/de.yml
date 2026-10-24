@@ -1,0 +1,35 @@
+de:
+  SilverShop\GiftWrap\Extension\GiftOrderExtension:
+    GiftHeader: "Geschenk"
+    IsGift: "Dies ist ein Geschenk"
+    GiftMessage: "Geschenknachricht"
+    GiftFrom: "Von"
+    GiftTo: "Für"
+    GiftWrap: "Geschenkverpackung"
+    None: "Keine"
+    "Yes": "Ja"
+    "No": "Nein"
+  SilverShop\GiftWrap\Model\GiftWrapOption:
+    SINGULARNAME: "Geschenkverpackungsoption"
+    PLURALNAME: "Geschenkverpackungsoptionen"
+    db_Title: "Name"
+    db_Price: "Preis"
+    db_Description: "Beschreibung"
+    db_Active: "Aktiv"
+    Image: "Vorschaubild"
+    PriceDesc: "Wird als Geschenkverpackungsgebühr zur Bestellung berechnet. Standardmäßig inkl. MwSt."
+    DescriptionDesc: "Optionale kurze Zeile, die an der Kasse neben der Option angezeigt wird."
+  SilverShop\GiftWrap\Model\Modifiers\GiftWrapModifier:
+    TableTitle: "Geschenkverpackung"
+  SilverShop\GiftWrap\Checkout\GiftOptionsCheckoutComponent:
+    IsGift: "Dies ist ein Geschenk"
+    GiftMessage: "Geschenknachricht"
+    GiftMessageDesc: "Wird auf dem Geschenkanhänger gedruckt. Optional."
+    GiftFrom: "Von"
+    GiftTo: "Für"
+    GiftWrap: "Geschenkverpackung"
+    NoWrap: "Keine Geschenkverpackung"
+    MessageTooLong: "Bitte halten Sie die Geschenknachricht auf {max} Zeichen oder weniger."
+    MessageRequired: "Bitte geben Sie eine Geschenknachricht ein."
+  SilverShop\GiftWrap\Admin\GiftWrapAdmin:
+    MENUTITLE: "Geschenkverpackung"

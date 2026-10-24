@@ -1,0 +1,35 @@
+nl:
+  SilverShop\GiftWrap\Extension\GiftOrderExtension:
+    GiftHeader: "Cadeau"
+    IsGift: "Dit is een cadeau"
+    GiftMessage: "Cadeaubericht"
+    GiftFrom: "Van"
+    GiftTo: "Voor"
+    GiftWrap: "Cadeauverpakking"
+    None: "Geen"
+    "Yes": "Ja"
+    "No": "Nee"
+  SilverShop\GiftWrap\Model\GiftWrapOption:
+    SINGULARNAME: "Cadeauverpakkingsoptie"
+    PLURALNAME: "Cadeauverpakkingsopties"
+    db_Title: "Naam"
+    db_Price: "Prijs"
+    db_Description: "Omschrijving"
+    db_Active: "Actief"
+    Image: "Voorbeeldafbeelding"
+    PriceDesc: "Wordt als cadeauverpakkingskosten op de bestelling berekend. Standaard inclusief btw."
+    DescriptionDesc: "Optionele korte regel die bij de optie in de checkout wordt getoond."
+  SilverShop\GiftWrap\Model\Modifiers\GiftWrapModifier:
+    TableTitle: "Cadeauverpakking"
+  SilverShop\GiftWrap\Checkout\GiftOptionsCheckoutComponent:
+    IsGift: "Dit is een cadeau"
+    GiftMessage: "Cadeaubericht"
+    GiftMessageDesc: "Wordt op het cadeaubriefje afgedrukt. Optioneel."
+    GiftFrom: "Van"
+    GiftTo: "Voor"
+    GiftWrap: "Cadeauverpakking"
+    NoWrap: "Geen cadeauverpakking"
+    MessageTooLong: "Houd het cadeaubericht alstublieft op {max} tekens of minder."
+    MessageRequired: "Voer alstublieft een cadeaubericht in."
+  SilverShop\GiftWrap\Admin\GiftWrapAdmin:
+    MENUTITLE: "Cadeauverpakking"
