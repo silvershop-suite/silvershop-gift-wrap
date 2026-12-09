@@ -3,6 +3,9 @@ Name: silvershop-gift-wrap
 After:
   - '#silvershop'
 ---
+SilverShop\Page\CheckoutPageController:
+  extensions:
+    - SilverShop\GiftWrap\Extension\SteppedCheckoutExtension
 SilverShop\Model\Order:
   extensions:
     - SilverShop\GiftWrap\Extension\GiftOrderExtension

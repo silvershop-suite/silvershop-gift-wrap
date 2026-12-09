@@ -52,6 +52,15 @@ class GiftOrderExtension extends Extension
     ];
 
     /**
+     * Core calls this when the checkout saved the delivery address: the stepped checkout's gift options go with it
+     * ({@see SteppedCheckoutExtension}).
+     */
+    public function onSetShippingAddress(mixed $address = null): void
+    {
+        SteppedCheckoutExtension::saveWithAddress($this->getOwner());
+    }
+
+    /**
      * True when the order is flagged as a gift AND an active, paid-or-free wrap option is chosen. The single
      * source of truth the modifier and the templates read.
      */

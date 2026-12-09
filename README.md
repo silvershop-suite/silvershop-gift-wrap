@@ -72,6 +72,16 @@ that needs precise placement can slot the exposed component into a custom `Check
 
 To opt out, remove or re-point that `calls:` entry in your project config.
 
+**Stepped checkout:** `SteppedCheckoutExtension` puts the block on a step before the summary, so the wrap fee is in
+the totals before the customer orders: the delivery step of `silvershop/shipping` when the shop has one, else the
+delivery address step. Choose another step, or none:
+
+```yaml
+SilverShop\GiftWrap\Extension\SteppedCheckoutExtension:
+  # 'auto' (default), 'contactdetails', 'shippingaddress', 'shippingmethod' or '' (none)
+  step: 'contactdetails'
+```
+
 ### Surfacing the gift details
 
 The gift data lives on the order, so it is available in any order-scoped template. This module ships a functional,

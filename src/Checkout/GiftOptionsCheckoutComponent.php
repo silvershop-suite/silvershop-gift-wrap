@@ -60,7 +60,7 @@ class GiftOptionsCheckoutComponent extends CheckoutComponent
             $max = (int) GiftOrderExtension::config()->get('max_message_length');
 
             if ($max > 0 && mb_strlen($message) > $max) {
-                $result->addError(_t(
+                $result->addFieldError('GiftMessage', _t(
                     self::class . '.MessageTooLong',
                     'Please keep the gift message to {max} characters or fewer.',
                     ['max' => $max]
@@ -68,7 +68,10 @@ class GiftOptionsCheckoutComponent extends CheckoutComponent
             }
 
             if ((bool) GiftOrderExtension::config()->get('require_message_when_gift') && $message === '') {
-                $result->addError(_t(self::class . '.MessageRequired', 'Please enter a gift message.'));
+                $result->addFieldError(
+                    'GiftMessage',
+                    _t(self::class . '.MessageRequired', 'Please enter a gift message.')
+                );
             }
         }
 
