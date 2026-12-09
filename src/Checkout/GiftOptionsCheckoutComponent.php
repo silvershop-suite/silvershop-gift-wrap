@@ -13,6 +13,7 @@ use SilverStripe\Core\Validation\ValidationResult;
 use SilverStripe\Forms\CheckboxField;
 use SilverStripe\Forms\DropdownField;
 use SilverStripe\Forms\FieldList;
+use SilverStripe\Forms\LiteralField;
 use SilverStripe\Forms\TextareaField;
 use SilverStripe\Forms\TextField;
 
@@ -47,8 +48,55 @@ class GiftOptionsCheckoutComponent extends CheckoutComponent
                 DropdownField::create('GiftWrapOptionID', _t(self::class . '.GiftWrap', 'Gift wrapping'), $source)
             );
         }
+        $fields->push(LiteralField::create('GiftOptionsScript', $this->toggleScript()));
 
         return $fields;
+    }
+
+    /**
+     * Shows the message, wrapping and From / To fields only while "This is a gift" is ticked. Without script they
+     * are always shown (the server ignores them for an order that isn't a gift). Keyed on the field names, so it
+     * works with and without a component namespace.
+     */
+    private function toggleScript(): string
+    {
+        return <<<'HTML'
+<script>
+(function () {
+    if (window.__shopGiftToggle) { return; }
+    window.__shopGiftToggle = true;
+    var names = ['GiftMessage', 'GiftWrapOptionID', 'GiftFrom', 'GiftTo'];
+
+    function holder(el) { return el.closest('.field') || el.parentElement; }
+
+    function wire(checkbox) {
+        var form = checkbox.form || checkbox.closest('form');
+        if (!form) { return; }
+        var fields = names.map(function (name) {
+            return form.querySelector('[name="' + name + '"], [name$="_' + name + '"]');
+        }).filter(Boolean);
+
+        function sync() {
+            fields.forEach(function (field) {
+                var box = holder(field);
+                if (box) { box.style.display = checkbox.checked ? '' : 'none'; }
+            });
+            checkbox.setAttribute('aria-expanded', checkbox.checked ? 'true' : 'false');
+        }
+
+        checkbox.addEventListener('change', sync);
+        sync();
+    }
+
+    function init() {
+        document.querySelectorAll('[name="IsGift"], [name$="_IsGift"]').forEach(wire);
+    }
+
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); }
+    else { init(); }
+})();
+</script>
+HTML;
     }
 
     public function validateData(Order $order, array $data): bool

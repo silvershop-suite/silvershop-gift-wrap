@@ -36,12 +36,9 @@
         "squizlabs/php_codesniffer": "^3.0"
     },
     "suggest": {
-        "silvershop-suite/shipping-labels": "Gift receipt on the price-free packing slip (gift-receipt slice).",
-        "silvershop-suite/vat-compliance": "Adds a configurable gift-wrap tax class and folds the wrap fee into the per-rate VAT breakdown.",
-        "silvershop-suite/invoicing": "Shows the wrap-fee line on the invoice and can annotate the order as a gift.",
-        "silvershop-suite/order-admin": "Surfaces a gift badge and the gift details in the modern order screen.",
-        "silvershop-suite/storefront": "Ships the styled gift block / templates (this module ships a functional fallback include only).",
-        "silvershop/stock": "Model gift wrap as stock-tracked inventory instead of a flat fee (later slice)."
+        "silvershop/shipping": "In the stepped checkout the gift options sit on its delivery step, so the wrap fee is in the totals before ordering.",
+        "silvershop-suite/storefront-components": "Checkout part: the gift options in their own section and a Gift row in Check your order.",
+        "silvershop-suite/invoicing": "The wrap fee is its own line on the invoice."
     },
     "prefer-stable": true,
     "minimum-stability": "dev",

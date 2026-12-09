@@ -9,8 +9,8 @@ the whole module is a silent no-op until a shop adds a wrap option or offers the
 
 - **Order-level** in v1 (one message + one wrap per order). Per-item gift options are a later slice.
 - The wrap fee is a **flat fee** (a chargeable `OrderModifier`), not a stock-tracked SKU.
-- **Untaxed by default**, exactly like shipping (core's `FlatTax` taxes item lines only). A VAT tie-in is available
-  when `silvershop-suite/vat-compliance` is installed.
+- **Untaxed by default**, exactly like shipping (core's `FlatTax` taxes item lines only). A tax class for the wrap fee
+  (with `silvershop-suite/vat-compliance`) is planned.
 
 > **Naming.** The package is `silvershop-suite/gift-wrap` (it closes the suite's "gift message / gift-wrap" gap),
 > but its scope is really Adobe's broader **"gift options"**: it does the gift *message* and (later) the gift
@@ -91,7 +91,7 @@ unstyled include you can drop into the confirmation page, the receipt email or t
 <% include SilverShop/GiftWrap/Includes/GiftDetails %>
 ```
 
-`silvershop-suite/storefront` provides the styled version.
+Style it in your theme; a styled version for the storefront theme is planned.
 
 ## Configuration
 
@@ -104,18 +104,19 @@ SilverShop\GiftWrap\Extension\GiftOrderExtension:
   require_message_when_gift: false # make a message mandatory when "is a gift" is ticked
 ```
 
-## Soft dependencies
+## Works with
 
-None are required; each is a `moduleexists` / `class_exists`-guarded, silent no-op when absent.
+None of these are required.
 
-| Module | What it adds |
+| Module | What you get |
 |---|---|
-| `silvershop-suite/shipping-labels` | Gift receipt on the price-free packing slip (gift-receipt slice — see *Roadmap*). |
-| `silvershop-suite/vat-compliance` | A configurable gift-wrap tax class + the wrap fee folded into the per-rate VAT breakdown. |
-| `silvershop-suite/invoicing` | The wrap-fee line on the invoice (snapshotted automatically) + an optional "gift" note. |
-| `silvershop-suite/order-admin` | A 🎁 gift badge and the gift details in the modern order screen. |
-| `silvershop-suite/storefront` | The styled gift block / templates. |
-| `silvershop/stock` | Model wrap as stock-tracked inventory instead of a flat fee (later slice). |
+| `silvershop/shipping` | In the stepped checkout the gift options sit on its delivery step, so the wrap fee is in the totals before the customer orders. |
+| `silvershop-suite/storefront-components` | The checkout part puts the gift options in their own "Gift" section on one page, and shows a "Gift" row (wrapping and message) in "Check your order". |
+| `silvershop-suite/invoicing` | The wrap fee is its own line on the invoice (invoicing copies every order line). |
+
+Planned, not built yet: a gift receipt on `silvershop-suite/shipping-labels`' packing slip, a tax class for the wrap fee
+in `silvershop-suite/vat-compliance`, a gift badge in `silvershop-suite/order-admin`, and wrap as stock-tracked
+inventory with `silvershop/stock`.
 
 ## Roadmap (slices)
 
@@ -132,8 +133,8 @@ None are required; each is a `moduleexists` / `class_exists`-guarded, silent no-
 ## Tax treatment
 
 The wrap fee is **untaxed by default** (a chargeable modifier, like shipping), and the configured wrap price is
-treated as **VAT-inclusive** (NL B2C default). When `silvershop-suite/vat-compliance` is installed, a gift-wrap tax
-class can be assigned and the wrap line folded into the per-rate VAT table.
+treated as **VAT-inclusive** (NL B2C default). A tax class for the wrap fee (with `silvershop-suite/vat-compliance`) is
+planned.
 
 ## Development
 
