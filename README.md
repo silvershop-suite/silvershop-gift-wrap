@@ -20,7 +20,7 @@ the whole module is a silent no-op until a shop adds a wrap option or offers the
 
 - PHP 8.3 / 8.4
 - `silverstripe/framework` ^6.0, `silverstripe/cms` ^6.0
-- `silvershop/core` ^6.2
+- `silvershop/core` ^6.4
 
 ## Installation
 

@@ -70,10 +70,8 @@ class SteppedCheckoutExtensionTest extends SapphireTest
             self::GIFT . 'GiftMessage' => 'Happy birthday',
             self::GIFT . 'GiftWrapOptionID' => $wrap->ID,
         ]);
-        // As core's address step saves: with a config of its own that only knows the address.
-        $config = CheckoutComponentConfig::create($this->order);
-        $config->addComponent(ShippingAddress::create());
-        $config->setData($form->getData());
+        // As core's address step saves (6.4+): with the form's own config.
+        $form->getConfig()->setData($form->getData());
 
         $order = Order::get()->byID($this->order->ID);
         $this->assertTrue((bool) $order->IsGift);

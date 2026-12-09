@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace SilverShop\GiftWrap\Extension;
 
 use SilverShop\Cart\ShoppingCart;
-use SilverShop\Checkout\CheckoutComponentConfig;
 use SilverShop\Forms\CheckoutForm;
 use SilverShop\GiftWrap\Checkout\GiftOptionsCheckoutComponent;
 use SilverShop\Model\Order;
@@ -20,10 +19,9 @@ use SilverStripe\Forms\Form;
  *
  * They go on a step before the summary, so the wrap fee is in the totals before the customer orders: the delivery
  * step of silvershop/shipping when the shop has one, else the delivery address step. On a step built from
- * checkout components the gift component joins the form's config, so core validates it with the step. The contact
- * step saves with that config; core's address step saves with one of its own, so the gift options are saved here
- * when core has written the address ({@see GiftOrderExtension::onSetShippingAddress()}). On the delivery step the
- * fields are added to the form and saved with the shipping method.
+ * checkout components the gift component joins the form's config, so core validates and saves it with the step (core
+ * 6.4 saves the step with the form's own config). On the delivery step the fields are added to the form and saved
+ * with the shipping method.
  *
  * @extends Extension<\SilverShop\Page\CheckoutPageController>
  */
@@ -36,13 +34,6 @@ class SteppedCheckoutExtension extends Extension
      * step name ('contactdetails', 'shippingaddress', 'shippingmethod'), or '' for none.
      */
     private static string $step = 'auto';
-
-    /**
-     * The address step forms built in this request whose gift options still have to be saved, by order ID.
-     *
-     * @var array<int, CheckoutForm>
-     */
-    protected static array $pending = [];
 
     public function updateContactDetailsForm(Form $form): void
     {
@@ -106,9 +97,6 @@ class SteppedCheckoutExtension extends Extension
             $data += $component->getData($config->getOrder());
         }
         $form->loadDataFrom($data, Form::MERGE_IGNORE_FALSEISH);
-        if ($step === 'shippingaddress') {
-            self::$pending[(int) $config->getOrder()->ID] = $form;
-        }
 
         // After a refused submit core restores the posted values while building the form, before these fields
         // existed: restore them for these fields too.
@@ -117,23 +105,6 @@ class SteppedCheckoutExtension extends Extension
         if (is_array($posted)) {
             $form->loadDataFrom(array_intersect_key($posted, $data), Form::MERGE_IGNORE_FALSEISH);
         }
-    }
-
-    /**
-     * Save the gift options of the address step that was just submitted (they passed validation with the address).
-     * Runs once per form; nothing to do for an order without one.
-     */
-    public static function saveWithAddress(Order $order): void
-    {
-        $form = self::$pending[(int) $order->ID] ?? null;
-        if ($form === null) {
-            return;
-        }
-        unset(self::$pending[(int) $order->ID]);
-
-        $config = CheckoutComponentConfig::create($order);
-        $config->addComponent(GiftOptionsCheckoutComponent::create());
-        $config->setData($form->getData());
     }
 
     private function step(): string
