@@ -6,7 +6,7 @@
     <h3 class="gift-details__heading"><%t SilverShop\GiftWrap\Extension\GiftOrderExtension.GiftHeader 'Gift' %></h3>
     <% if $IsGiftWrapped %>
         <p class="gift-details__wrap">
-            <%t SilverShop\GiftWrap\Extension\GiftOrderExtension.GiftWrap 'Gift wrapping' %>: $GiftWrapOption.Title
+            $GiftWrapLabel
         </p>
     <% end_if %>
     <% if $GiftTo %>

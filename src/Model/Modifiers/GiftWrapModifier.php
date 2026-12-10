@@ -38,17 +38,11 @@ class GiftWrapModifier extends OrderModifier
 
     public function getTableTitle(): string
     {
-        $base = _t(self::class . '.TableTitle', 'Gift wrapping');
-
         $order = $this->Order();
-        if ($order && $order->exists() && $order->IsGiftWrapped()) {
-            $title = (string) $order->GiftWrapOption()->Title;
-            if ($title !== '') {
-                return $base . ' — ' . $title;
-            }
-        }
 
-        return $base;
+        return $order && $order->exists() && $order->IsGiftWrapped()
+            ? $order->GiftWrapLabel()
+            : _t(self::class . '.TableTitle', 'Gift wrapping');
     }
 
     public function ShowInTable(): bool

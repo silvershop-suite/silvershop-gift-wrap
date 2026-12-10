@@ -76,6 +76,21 @@ class GiftOrderExtension extends Extension
         return (float) $this->getOwner()->GiftWrapOption()->Price;
     }
 
+    /**
+     * The chosen wrapping in words, for the order totals and the gift block: "Gift wrapping (Deluxe)". An option whose
+     * own name already says so is shown by that name alone, so the words aren't there twice.
+     */
+    public function GiftWrapLabel(): string
+    {
+        $label = _t(self::class . '.GiftWrap', 'Gift wrapping');
+        $name = $this->IsGiftWrapped() ? trim((string) $this->getOwner()->GiftWrapOption()->Title) : '';
+        if ($name === '') {
+            return $label;
+        }
+
+        return mb_stripos($name, $label) !== false ? $name : sprintf('%s (%s)', $label, $name);
+    }
+
     /** The gift message with the customer's line breaks preserved and HTML-escaped, safe for template output. */
     public function NiceGiftMessage(): DBHTMLText
     {

@@ -88,7 +88,14 @@ class GiftWrapModifierTest extends SapphireTest
         $order = $this->giftOrder((int) $option->ID);
         $modifier = GiftWrapModifier::create(['OrderID' => $order->ID]);
 
-        $this->assertStringContainsString('Deluxe wrap', $modifier->getTableTitle());
+        $this->assertSame('Gift wrapping (Deluxe wrap)', $modifier->getTableTitle());
+
+        foreach (['Gift wrapping', 'Red gift wrapping'] as $name) {
+            $option->Title = $name;
+            $option->write();
+            $modifier = GiftWrapModifier::create(['OrderID' => $order->ID]);
+            $this->assertSame($name, $modifier->getTableTitle(), 'the words are not there twice');
+        }
     }
 
     public function testRegisteredBeforeTaxInPipeline(): void
