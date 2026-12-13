@@ -30,6 +30,7 @@ nl:
     GiftWrap: "Cadeauverpakking"
     NoWrap: "Geen cadeauverpakking"
     MessageTooLong: "Het cadeaubericht mag maximaal {max} tekens lang zijn."
+    NameTooLong: "Maximaal {max} tekens."
     MessageRequired: "Vul een cadeaubericht in."
   SilverShop\GiftWrap\Admin\GiftWrapAdmin:
     MENUTITLE: "Cadeauverpakking"

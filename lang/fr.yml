@@ -30,6 +30,7 @@ fr:
     GiftWrap: "Emballage cadeau"
     NoWrap: "Pas d'emballage cadeau"
     MessageTooLong: "Veuillez limiter le message cadeau à {max} caractères ou moins."
+    NameTooLong: "{max} caractères maximum, s'il vous plaît."
     MessageRequired: "Veuillez saisir un message cadeau."
   SilverShop\GiftWrap\Admin\GiftWrapAdmin:
     MENUTITLE: "Emballage cadeau"

@@ -123,6 +123,29 @@ class GiftOptionsCheckoutComponentTest extends SapphireTest
         $this->component()->validateData($order, ['IsGift' => true, 'GiftMessage' => str_repeat('x', 11)]);
     }
 
+    /**
+     * The From / To columns hold 100 characters: a longer name is an error on its field, not a server error.
+     */
+    public function testValidateRejectsTooLongFromAndTo(): void
+    {
+        Config::modify()->set(GiftOrderExtension::class, 'enable_from_to', true);
+        $order = $this->cart();
+        $fields = $this->component()->getFormFields($order);
+        $this->assertSame(100, $fields->dataFieldByName('GiftFrom')->getMaxLength());
+
+        $this->assertTrue($this->component()->validateData($order, [
+            'IsGift' => true,
+            'GiftFrom' => str_repeat('a', 100),
+            'GiftTo' => 'Sam',
+        ]));
+        try {
+            $this->component()->validateData($order, ['IsGift' => true, 'GiftTo' => str_repeat('b', 101)]);
+            $this->fail('A name of 101 characters passed');
+        } catch (ValidationException $e) {
+            $this->assertSame('GiftTo', $e->getResult()->getMessages()[0]['fieldName'] ?? '');
+        }
+    }
+
     public function testValidateRequiresMessageWhenConfigured(): void
     {
         Config::modify()->set(GiftOrderExtension::class, 'require_message_when_gift', true);

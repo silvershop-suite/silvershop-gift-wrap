@@ -30,6 +30,7 @@ it:
     GiftWrap: "Confezione regalo"
     NoWrap: "Nessuna confezione regalo"
     MessageTooLong: "Si prega di limitare il messaggio regalo a {max} caratteri o meno."
+    NameTooLong: "Massimo {max} caratteri, per favore."
     MessageRequired: "Si prega di inserire un messaggio regalo."
   SilverShop\GiftWrap\Admin\GiftWrapAdmin:
     MENUTITLE: "Confezione regalo"

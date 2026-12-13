@@ -28,6 +28,11 @@ use SilverStripe\Forms\TextField;
  */
 class GiftOptionsCheckoutComponent extends CheckoutComponent
 {
+    /**
+     * The longest From / To name: the size of the `GiftFrom` and `GiftTo` columns.
+     */
+    private const NAME_MAX_LENGTH = 100;
+
     public function getFormFields(Order $order): FieldList
     {
         $fields = FieldList::create(
@@ -37,8 +42,10 @@ class GiftOptionsCheckoutComponent extends CheckoutComponent
         );
 
         if ((bool) GiftOrderExtension::config()->get('enable_from_to')) {
-            $fields->push(TextField::create('GiftFrom', _t(self::class . '.GiftFrom', 'From')));
-            $fields->push(TextField::create('GiftTo', _t(self::class . '.GiftTo', 'To')));
+            $fields->push(TextField::create('GiftFrom', _t(self::class . '.GiftFrom', 'From'))
+                ->setMaxLength(self::NAME_MAX_LENGTH));
+            $fields->push(TextField::create('GiftTo', _t(self::class . '.GiftTo', 'To'))
+                ->setMaxLength(self::NAME_MAX_LENGTH));
         }
 
         $options = $this->wrapOptions();
@@ -113,6 +120,19 @@ HTML;
                     'Please keep the gift message to {max} characters or fewer.',
                     ['max' => $max]
                 ));
+            }
+
+            // The columns hold 100 characters: a longer name would stop the checkout with a server error.
+            if ((bool) GiftOrderExtension::config()->get('enable_from_to')) {
+                foreach (['GiftFrom', 'GiftTo'] as $name) {
+                    if (mb_strlen(trim((string) ($data[$name] ?? ''))) > self::NAME_MAX_LENGTH) {
+                        $result->addFieldError($name, _t(
+                            self::class . '.NameTooLong',
+                            'Please keep this to {max} characters or fewer.',
+                            ['max' => self::NAME_MAX_LENGTH]
+                        ));
+                    }
+                }
             }
 
             if ((bool) GiftOrderExtension::config()->get('require_message_when_gift') && $message === '') {

@@ -30,6 +30,7 @@ de:
     GiftWrap: "Geschenkverpackung"
     NoWrap: "Keine Geschenkverpackung"
     MessageTooLong: "Bitte halten Sie die Geschenknachricht auf {max} Zeichen oder weniger."
+    NameTooLong: "Bitte höchstens {max} Zeichen."
     MessageRequired: "Bitte geben Sie eine Geschenknachricht ein."
   SilverShop\GiftWrap\Admin\GiftWrapAdmin:
     MENUTITLE: "Geschenkverpackung"

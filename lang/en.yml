@@ -30,6 +30,7 @@ en:
     GiftWrap: "Gift wrapping"
     NoWrap: "No gift wrapping"
     MessageTooLong: "Please keep the gift message to {max} characters or fewer."
+    NameTooLong: "Please keep this to {max} characters or fewer."
     MessageRequired: "Please enter a gift message."
   SilverShop\GiftWrap\Admin\GiftWrapAdmin:
     MENUTITLE: "Gift wrapping"
