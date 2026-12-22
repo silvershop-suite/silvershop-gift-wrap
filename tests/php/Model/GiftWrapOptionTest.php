@@ -8,7 +8,7 @@ use SilverShop\GiftWrap\Model\GiftWrapOption;
 use SilverStripe\Dev\SapphireTest;
 
 /**
- * The CMS-managed wrap-option model: the active() scope (filter + sort), currency formatting, the active default,
+ * The CMS-managed wrap-option model: the available() scope (filter + sort), currency formatting, the active default,
  * and the scaffolded CMS fields.
  */
 class GiftWrapOptionTest extends SapphireTest
@@ -24,7 +24,7 @@ class GiftWrapOptionTest extends SapphireTest
         $hidden = GiftWrapOption::create(['Title' => 'Hidden', 'Active' => false, 'Sort' => 0]);
         $hidden->write();
 
-        $active = GiftWrapOption::active();
+        $active = GiftWrapOption::available();
         $this->assertSame(2, $active->count(), 'inactive options are excluded');
         $this->assertSame(
             [(int) $a->ID, (int) $b->ID],
@@ -53,5 +53,24 @@ class GiftWrapOptionTest extends SapphireTest
         $this->assertNotNull($fields->dataFieldByName('Title'));
         $this->assertNotNull($fields->dataFieldByName('Price'));
         $this->assertNull($fields->dataFieldByName('Sort'), 'Sort is handled by drag-ordering, not a raw field');
+    }
+
+    /**
+     * The Active field stays a field: the CMS list can search and show it (a method active() used to take its place
+     * and the list gave an error).
+     */
+    public function testActiveIsAFieldTheCmsListCanSearch(): void
+    {
+        $option = GiftWrapOption::singleton();
+
+        $this->assertInstanceOf(\SilverStripe\ORM\FieldType\DBBoolean::class, $option->obj('Active'));
+        $this->assertNotNull($option->getDefaultSearchContext()->getFields()->dataFieldByName('Active'));
+    }
+
+    public function testListColumnsAreInTheCmsLanguage(): void
+    {
+        $columns = \SilverStripe\i18n\i18n::with_locale('nl_NL', fn (): array => GiftWrapOption::create()->summaryFields());
+
+        $this->assertSame(['Title' => 'Naam', 'NicePrice' => 'Prijs', 'Active.Nice' => 'Actief'], $columns);
     }
 }

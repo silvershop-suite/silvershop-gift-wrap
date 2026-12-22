@@ -54,10 +54,11 @@ class GiftWrapOption extends DataObject
 
     private static string $plural_name = 'Gift wrap options';
 
+    // Names only: Silverstripe then shows each column with its label from fieldLabels(), in the CMS language
     private static array $summary_fields = [
-        'Title' => 'Title',
-        'NicePrice' => 'Price',
-        'Active.Nice' => 'Active',
+        'Title',
+        'NicePrice',
+        'Active.Nice',
     ];
 
     private static array $searchable_fields = [
@@ -66,11 +67,12 @@ class GiftWrapOption extends DataObject
     ];
 
     /**
-     * The active options, in sort order, for the checkout picker.
+     * The active options, in sort order, for the checkout picker. Not called active(): PHP method names ignore case, so
+     * that one took the place of the Active field ($obj('Active'), searching on it in the CMS list).
      *
      * @return DataList<static>
      */
-    public static function active(): DataList
+    public static function available(): DataList
     {
         return static::get()->filter('Active', true);
     }
@@ -115,6 +117,9 @@ class GiftWrapOption extends DataObject
         $labels['Description'] = _t(self::class . '.db_Description', 'Description');
         $labels['Active'] = _t(self::class . '.db_Active', 'Active');
         $labels['Image'] = _t(self::class . '.Image', 'Preview image');
+        // the columns of the CMS list, in the CMS language too
+        $labels['NicePrice'] = $labels['Price'];
+        $labels['Active.Nice'] = $labels['Active'];
 
         return $labels;
     }

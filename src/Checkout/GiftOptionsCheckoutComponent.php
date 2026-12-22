@@ -203,7 +203,7 @@ HTML;
     private function wrapOptions(): array
     {
         $map = [];
-        foreach (GiftWrapOption::active() as $option) {
+        foreach (GiftWrapOption::available() as $option) {
             $label = (string) $option->Title;
             if ((float) $option->Price > 0) {
                 $label .= ' (+' . $option->dbObject('Price')->Nice() . ')';
@@ -221,7 +221,7 @@ HTML;
             return 0;
         }
 
-        $option = GiftWrapOption::active()->byID($id);
+        $option = GiftWrapOption::available()->byID($id);
 
         return $option instanceof GiftWrapOption ? (int) $option->ID : 0;
     }
